@@ -804,7 +804,7 @@ export default function ChatbotSpaceView({
                       key={sess.id}
                       className={`group relative p-2.5 rounded-xl border text-left transition-all ${
                         isCur
-                          ? 'bg-blue-50/80 dark:bg-blue-500/15 border-blue-400/40 shadow-xs'
+                          ? 'bg-blue-50/80 dark:bg-blue-500/15 border-blue-400/40 shadow-sm'
                           : 'bg-white/80 dark:bg-white/[0.03] border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
                       }`}
                     >
@@ -1110,7 +1110,7 @@ export default function ChatbotSpaceView({
                                 onClick={() => handleSelectCloudPreset(cp.id)}
                                 className={`p-1 rounded-lg border text-left transition-all ${
                                   isSel
-                                    ? `${cp.bg} ${cp.border} font-bold text-zinc-900 dark:text-white shadow-xs`
+                                    ? `${cp.bg} ${cp.border} font-bold text-zinc-900 dark:text-white shadow-sm`
                                     : 'bg-white dark:bg-white/5 border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/10'
                                 }`}
                               >
@@ -1143,7 +1143,7 @@ export default function ChatbotSpaceView({
                               onClick={() => setCustomUrlDraft('http://localhost:8080/v1')}
                               className={`px-2 py-1 rounded-lg text-[9.5px] font-mono font-semibold transition-all border ${
                                 customUrlDraft.includes('localhost') || customUrlDraft.includes('127.0.0.1')
-                                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                                   : 'bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10'
                               }`}
                             >
@@ -1154,7 +1154,7 @@ export default function ChatbotSpaceView({
                               onClick={() => setCustomUrlDraft('http://10.212.66.224:8080/v1')}
                               className={`px-2 py-1 rounded-lg text-[9.5px] font-mono font-semibold transition-all border ${
                                 customUrlDraft.includes('10.212.66.224')
-                                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                                   : 'bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10'
                               }`}
                             >
@@ -1205,7 +1205,7 @@ export default function ChatbotSpaceView({
                                 onClick={() => setCustomModelDraft(m.id)}
                                 className={`text-[9px] px-2 py-0.5 rounded-lg border font-mono transition-all ${
                                   customModelDraft === m.id
-                                    ? 'bg-purple-600 text-white border-purple-500 shadow-xs font-semibold'
+                                    ? 'bg-purple-600 text-white border-purple-500 shadow-sm font-semibold'
                                     : 'bg-zinc-100 dark:bg-white/5 border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10'
                                 }`}
                               >
@@ -1346,7 +1346,7 @@ export default function ChatbotSpaceView({
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-white dark:bg-white/10 shadow-xs ${mode.accentColor}`}>
+                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-white dark:bg-white/10 shadow-sm ${mode.accentColor}`}>
                           <Icon size={14} />
                         </div>
                         <div className="min-w-0">
@@ -1376,7 +1376,7 @@ export default function ChatbotSpaceView({
                 className="p-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] hover:border-blue-400 dark:hover:border-blue-500/40 transition-all flex flex-col gap-1.5 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-400/20">
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-400/20">
                     {tpl.category.toUpperCase()}
                   </span>
                   <span className="text-base">{tpl.icon}</span>
@@ -1408,54 +1408,47 @@ export default function ChatbotSpaceView({
   const activeSessionObj = (chatSessions || []).find(s => s.id === activeSessionId) || null;
 
   return (
-    <div className="relative flex flex-col h-full max-h-full flex-1 w-full min-h-0 rounded-none overflow-hidden backdrop-blur-2xl bg-zinc-50/90 dark:bg-[#0B101B]/90 border-0 shadow-none">
-      {/* Glassmorphic Ambient Glow Highlights */}
-      <div className="absolute -top-32 -left-32 w-80 h-80 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="relative flex flex-col h-full max-h-full flex-1 w-full min-h-0 rounded-none overflow-hidden backdrop-blur-2xl bg-[#F6F8FB] dark:bg-[#060A13] border-0 shadow-none">
+      {/* Subtle Clinical Perimeter Highlights */}
+      <div className="absolute -top-32 -left-32 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/[0.08] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-cyan-500/10 dark:bg-cyan-500/[0.07] rounded-full blur-3xl pointer-events-none" />
 
-      {/* Top Banner / Space Header with Frosted Glass Reflex (Mobile Optimized - Sticky and Locked) */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3.5 backdrop-blur-2xl bg-white/95 dark:bg-[#121A2D]/95 border-b border-zinc-200 dark:border-white/[0.08] flex-shrink-0 shadow-sm">
+      {/* Top Banner / Space Header */}
+      <div className="sticky top-0 z-30 flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 backdrop-blur-2xl bg-white/95 dark:bg-[#090E1A]/95 border-b border-slate-200 dark:border-white/[0.08] flex-shrink-0">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          {/* Mobile Menu Drawer Button */}
           {onToggleMobileMenu && (
             <button
               onClick={onToggleMobileMenu}
-              className="md:hidden p-1.5 rounded-xl text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-white/10 transition-colors flex-shrink-0"
+              className="md:hidden p-1.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors flex-shrink-0"
               title="Open Navigation Drawer"
             >
               <Menu size={16} />
             </button>
           )}
 
-          {/* Return to PulseUp Ecosystem Navigation Button */}
           {onReturnToEcosystem && (
             <button
               onClick={onReturnToEcosystem}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold backdrop-blur-md bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-white/10 transition-all shadow-sm group flex-shrink-0"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/[0.09] transition-all group flex-shrink-0"
               title={`Return to ${ecosystemScreenName || 'PulseUp Ecosystem'}`}
             >
-              <ArrowRight size={13} className="rotate-180 text-blue-500 group-hover:-translate-x-0.5 transition-transform" />
-              <span className="hidden sm:inline font-medium">← Return</span>
+              <ArrowRight size={13} className="rotate-180 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" />
+              <span className="hidden sm:inline font-medium">Return</span>
               <span className="sm:hidden font-medium">Exit</span>
             </button>
           )}
 
-          {/* Glowing Avatar */}
-          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-[1.5px] shadow-md flex-shrink-0">
-            <div className="w-full h-full rounded-xl sm:rounded-2xl bg-white dark:bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center text-blue-600 dark:text-white">
-              <Bot size={18} className="drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] dark:drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" />
-            </div>
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white dark:border-[#121A2D] shadow-sm animate-pulse" />
+          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center text-white shadow-sm flex-shrink-0">
+            <Bot size={17} />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-[#090E1A]" />
           </div>
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-              <h2 className="font-display font-black text-xs sm:text-sm md:text-base tracking-tight text-zinc-900 dark:text-white flex items-center gap-1">
+              <h2 className="font-display font-extrabold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
                 medimind.ai
-                <Sparkles size={13} className="text-amber-500 dark:text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)] animate-pulse" />
               </h2>
 
-              {/* Active Thread Title Pill with Rename Icon */}
               {activeSessionObj && (
                 <div
                   onClick={() => {
@@ -1464,7 +1457,7 @@ export default function ChatbotSpaceView({
                       onRenameSession?.(activeSessionObj.id, nextTitle.trim());
                     }
                   }}
-                  className="cursor-pointer group flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-white/10 dark:hover:bg-white/15 border border-zinc-200 dark:border-white/10 text-[10px] text-zinc-700 dark:text-zinc-300 font-medium max-w-[150px] sm:max-w-[220px] transition-all"
+                  className="cursor-pointer group flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/10 text-[10px] text-slate-700 dark:text-slate-300 font-medium max-w-[150px] sm:max-w-[220px] transition-all"
                   title="Click to rename thread"
                 >
                   <span className="truncate">{activeSessionObj.title}</span>
@@ -1472,14 +1465,14 @@ export default function ChatbotSpaceView({
                 </div>
               )}
 
-              <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-2 py-0.5 rounded-full backdrop-blur-md flex items-center gap-1 border truncate max-w-[130px] sm:max-w-none ${
+              <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5 border truncate max-w-[140px] sm:max-w-none ${
                 provider === 'gemini'
-                  ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-400/30'
+                  ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25'
                   : provider === 'custom'
-                  ? 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-400/30'
-                  : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-400/30'
+                  ? 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25'
+                  : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
               }`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-current flex-shrink-0"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-current flex-shrink-0" />
                 <span className="truncate">
                   {provider === 'gemini'
                     ? geminiModel.replace('gemini-', 'Gemini ')
@@ -1492,61 +1485,58 @@ export default function ChatbotSpaceView({
           </div>
         </div>
 
-        {/* Action Controls with Glassmorphism */}
+        {/* Action Controls */}
         <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-          {/* Quick "+ New Chat" Button */}
           <button
             onClick={() => onCreateSession?.(activeMode)}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-sm transition-all"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-sm transition-all"
             title="Create New Consultation Thread"
           >
             <Plus size={13} />
             <span className="hidden sm:inline">New Chat</span>
           </button>
 
-          {/* Desktop Tools Rail Toggle */}
           <button
             onClick={() => setIsRailOpen(r => !r)}
-            className="hidden lg:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold backdrop-blur-md border border-zinc-200 dark:border-white/20 bg-white/80 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/10 transition-all shadow-sm"
+            className="hidden lg:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
             title={isRailOpen ? 'Collapse Sidebar' : 'Expand Sidebar'}
           >
-            <PanelLeft size={13} className="text-blue-500 dark:text-blue-400" />
+            <PanelLeft size={13} className="text-emerald-500" />
             <span className="hidden xl:inline">{isRailOpen ? 'Hide' : 'Threads'}</span>
           </button>
 
-          {/* Dark / Light Mode Toggle */}
           {onToggleDarkMode && (
             <button
               onClick={onToggleDarkMode}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold backdrop-blur-md border border-zinc-200 dark:border-white/20 bg-white/80 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/10 transition-all shadow-sm"
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
               title={isDarkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
             >
-              {isDarkMode ? <Sun size={13} className="text-amber-400" /> : <Moon size={13} className="text-blue-600" />}
+              {isDarkMode ? <Sun size={13} className="text-amber-400" /> : <Moon size={13} className="text-sky-600" />}
             </button>
           )}
 
           <button
             onClick={() => setIsConfigOpen(!isConfigOpen)}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold backdrop-blur-md border border-zinc-200 dark:border-white/20 bg-white/80 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/10 transition-all shadow-sm"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
             title="Model Settings & Modes"
           >
-            <Sliders size={13} className="text-blue-500 dark:text-blue-400" />
+            <Sliders size={13} className="text-emerald-500" />
             <span className="hidden sm:inline">Setup</span>
           </button>
 
           <button
             onClick={toggleFullscreen}
             title={isFullscreen ? 'Exit Fullscreen' : 'Toggle Fullscreen'}
-            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold backdrop-blur-md border border-zinc-200 dark:border-white/20 bg-white/80 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/10 transition-all shadow-sm"
+            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
           >
-            <Maximize2 size={13} className={isFullscreen ? 'text-amber-500 dark:text-amber-400' : 'text-blue-500 dark:text-blue-400'} />
+            <Maximize2 size={13} className={isFullscreen ? 'text-amber-500' : 'text-emerald-500'} />
             <span className="hidden md:inline ml-1">{isFullscreen ? 'Exit' : 'Full'}</span>
           </button>
 
           <button
             onClick={handleExportMarkdown}
             title="Download Transcript"
-            className="p-1.5 sm:p-2 rounded-xl text-zinc-600 dark:text-zinc-300 bg-white/80 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/10 backdrop-blur-md transition-all shadow-sm"
+            className="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
           >
             <FileText size={13} />
           </button>
@@ -1554,7 +1544,7 @@ export default function ChatbotSpaceView({
           <button
             onClick={handleClearChat}
             title="Clear Chat"
-            className="p-1.5 sm:p-2 rounded-xl text-zinc-600 dark:text-zinc-300 bg-white/80 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/10 backdrop-blur-md transition-all shadow-sm"
+            className="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-all"
           >
             <Trash2 size={13} />
           </button>
@@ -1563,25 +1553,22 @@ export default function ChatbotSpaceView({
 
       {/* Workspace Body */}
       <div className="relative z-10 flex-1 flex min-h-0 h-full overflow-hidden">
-        {/* Desktop Left Rail (lg only) */}
         {isRailOpen && (
-          <div className="hidden lg:flex w-72 backdrop-blur-xl bg-zinc-50/90 dark:bg-[#0D1424]/60 border-r border-zinc-200 dark:border-white/[0.08] p-3.5 flex-col gap-4 overflow-y-auto flex-shrink-0 animate-fadeIn">
+          <div className="hidden lg:flex w-72 backdrop-blur-xl bg-white/80 dark:bg-[#090E1A]/90 border-r border-slate-200 dark:border-white/[0.07] p-3.5 flex-col gap-4 overflow-y-auto flex-shrink-0 animate-fadeIn">
             {renderSidebarContent()}
           </div>
         )}
 
-        {/* Mobile Slide-In Overlay Drawer (< lg) */}
         {isConfigOpen && (
           <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md lg:hidden flex justify-end animate-fadeIn">
-            <div className="w-[88vw] max-w-sm h-full bg-white dark:bg-[#0E1524] p-4 flex flex-col gap-4 overflow-y-auto shadow-2xl border-l border-zinc-200 dark:border-white/10">
+            <div className="w-[88vw] max-w-sm h-full bg-white dark:bg-[#090E1A] p-4 flex flex-col gap-4 overflow-y-auto shadow-2xl border-l border-slate-200 dark:border-white/10">
               {renderSidebarContent()}
             </div>
           </div>
         )}
 
         {/* Chat Stream View */}
-        <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full backdrop-blur-md bg-white/50 dark:bg-[#080D1A]/50 relative overflow-hidden">
-          {/* Scrollable Message List */}
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full bg-white/40 dark:bg-[#060A13]/60 relative overflow-hidden">
           <div
             ref={messagesScrollRef}
             className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-5 md:p-6 space-y-3.5 scroll-smooth"
@@ -1593,22 +1580,24 @@ export default function ChatbotSpaceView({
                   key={msg.id}
                   className={`flex gap-2 sm:gap-3 max-w-3xl ${isUser ? 'ml-auto flex-row-reverse' : 'mr-auto'}`}
                 >
-                  <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md mt-0.5 ${
+                  <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5 ${
                     isUser
-                      ? 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-xs'
-                      : 'bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white'
+                      ? 'bg-gradient-to-br from-emerald-600 to-teal-600 text-white font-bold text-xs'
+                      : 'bg-gradient-to-br from-emerald-500 to-cyan-600 text-white'
                   }`}>
                     {isUser ? <User size={14} /> : <Bot size={15} />}
                   </div>
 
-                  <div className={`group relative rounded-2xl p-3 sm:p-4 shadow-sm backdrop-blur-xl border break-words ${
+                  <div className={`group relative rounded-2xl p-3 sm:p-4 border break-words ${
                     isUser
-                      ? 'bg-blue-600 text-white rounded-tr-sm max-w-[88%] sm:max-w-[85%] border-blue-400/30'
+                      ? 'bg-emerald-600 text-white rounded-tr-sm max-w-[88%] sm:max-w-[85%] border-emerald-400/35 shadow-sm'
                       : msg.isError
-                      ? 'bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-200 rounded-tl-sm max-w-[94%] sm:max-w-[92%]'
-                      : 'bg-white dark:bg-[#141C2E]/90 border-zinc-200/90 dark:border-white/[0.09] text-zinc-900 dark:text-zinc-100 rounded-tl-sm max-w-[94%] sm:max-w-[92%] shadow-sm'
+                      ? 'bg-rose-500/12 border-rose-500/30 text-rose-700 dark:text-rose-200 rounded-tl-sm max-w-[94%] sm:max-w-[92%]'
+                      : 'bg-white dark:bg-[#0E1526]/95 border-slate-200/95 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 rounded-tl-sm max-w-[94%] sm:max-w-[92%] shadow-sm'
                   }`}>
-                    <div className="flex items-center justify-between gap-3 text-[9px] sm:text-[10px] text-zinc-500 dark:text-zinc-400 mb-1 pb-1 border-b border-zinc-100 dark:border-white/10 font-mono">
+                    <div className={`flex items-center justify-between gap-3 text-[9px] sm:text-[10px] mb-1 pb-1 border-b font-mono ${
+                      isUser ? 'text-emerald-100 border-white/15' : 'text-slate-500 dark:text-slate-400 border-slate-100 dark:border-white/[0.07]'
+                    }`}>
                       <span className="font-semibold">{isUser ? 'You' : 'medimind.ai'}</span>
                       <span>{msg.timestamp || ''}</span>
                     </div>
@@ -1624,26 +1613,23 @@ export default function ChatbotSpaceView({
                             </div>
                           )}
                           {renderMarkdown(msg.text)}
-                          {msg.isStreaming && (
-                            <span className="inline-block w-1.5 h-3.5 bg-blue-500 animate-pulse ml-0.5 align-middle rounded-xs" />
-                          )}
                         </div>
                       )}
                     </div>
 
                     {!isUser && (
-                      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 bg-white/90 dark:bg-zinc-800/90 backdrop-blur-md border border-zinc-200 dark:border-white/20 p-0.5 rounded-lg shadow-sm">
+                      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-white/15 p-0.5 rounded-lg shadow-sm">
                         <button
                           onClick={handleRegenerateLast}
                           disabled={loading}
-                          className="p-1 rounded text-zinc-500 hover:text-blue-500 transition-colors"
+                          className="p-1 rounded text-slate-500 hover:text-emerald-500 transition-colors"
                           title="Regenerate deliberation"
                         >
                           <RotateCcw size={11} />
                         </button>
                         <button
                           onClick={() => handleCopyMessage(msg.text, msg.id)}
-                          className="p-1 rounded text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+                          className="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
                           title="Copy text"
                         >
                           {copiedId === msg.id ? <CheckCheck size={11} className="text-emerald-500" /> : <Copy size={11} />}
@@ -1657,14 +1643,14 @@ export default function ChatbotSpaceView({
 
             {loading && !messages.some(m => m.isStreaming) && (
               <div className="flex gap-2 sm:gap-3 max-w-2xl mr-auto">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                   <Bot size={15} />
                 </div>
-                <div className="backdrop-blur-xl bg-white dark:bg-[#141C2E]/80 border border-zinc-200 dark:border-white/20 rounded-2xl rounded-tl-sm p-3 sm:p-4 flex items-center gap-2.5 shadow-sm">
-                  <Loader2 size={13} className="text-blue-500 animate-spin" />
-                  <span className="text-xs font-medium text-zinc-600 dark:text-[#94A3B8]">
+                <div className="bg-white dark:bg-[#0E1526]/90 border border-slate-200 dark:border-white/[0.1] rounded-2xl rounded-tl-sm p-3 sm:p-4 flex items-center gap-2.5 shadow-sm">
+                  <Loader2 size={13} className="text-emerald-500 animate-spin" />
+                  <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                     {provider === 'gemini'
-                      ? 'Deliberating with Gemini 3.8 Flash…'
+                      ? `Deliberating with ${geminiModel}…`
                       : provider === 'custom'
                       ? `Querying ${customModel}…`
                       : 'Consulting clinical knowledge base…'}
@@ -1676,27 +1662,25 @@ export default function ChatbotSpaceView({
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Prompt Composer & Quick Inquiries Bar (Auto-fit for Mobile - Docked & Persistent) */}
-          <div className="sticky bottom-0 z-30 p-2.5 sm:p-3.5 md:p-4 border-t border-zinc-200 dark:border-white/15 backdrop-blur-2xl bg-white/95 dark:bg-[#0B101B]/95 flex-shrink-0 shadow-md">
-            {/* Quick Chips Horizontal Scroll */}
+          {/* Prompt Composer */}
+          <div className="sticky bottom-0 z-30 p-2.5 sm:p-3.5 md:p-4 border-t border-slate-200 dark:border-white/[0.08] backdrop-blur-2xl bg-white/95 dark:bg-[#090E1A]/95 flex-shrink-0">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1.5 no-scrollbar">
-              <span className="text-[9.5px] font-mono text-zinc-600 dark:text-zinc-400 uppercase flex-shrink-0 font-bold px-1">
+              <span className="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 uppercase flex-shrink-0 font-bold px-1">
                 {currentModeObj.label}:
               </span>
               {currentModeObj.starters.map((starter, sIdx) => (
                 <button
                   key={sIdx}
                   onClick={() => handleSendMessage(starter)}
-                  className="flex-shrink-0 text-[10.5px] px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-zinc-200 dark:border-white/15 text-zinc-700 dark:text-zinc-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all truncate max-w-[240px] shadow-sm"
+                  className="flex-shrink-0 text-[10.5px] px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 text-slate-700 dark:text-slate-300 hover:border-emerald-500/45 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all truncate max-w-[240px]"
                 >
                   {starter}
                 </button>
               ))}
             </div>
 
-            {/* Input Box with Character & Token Counter */}
             <div className="flex items-end gap-2 max-w-4xl mx-auto">
-              <div className="flex-1 backdrop-blur-xl bg-white dark:bg-[#141C2E]/85 border border-zinc-300 dark:border-white/[0.12] rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-blue-500/50 p-2 sm:p-2.5 transition-all">
+              <div className="flex-1 bg-white dark:bg-[#0E1526] border border-slate-300 dark:border-white/[0.12] rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-emerald-500/40 p-2 sm:p-2.5 transition-all">
                 <textarea
                   ref={textareaRef}
                   rows={1}
@@ -1704,12 +1688,12 @@ export default function ChatbotSpaceView({
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={`Ask medimind.ai (${currentModeObj.label})...`}
-                  className="w-full bg-transparent resize-none outline-none text-[16px] sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 leading-relaxed font-sans max-h-28"
+                  className="w-full bg-transparent resize-none outline-none text-[16px] sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 leading-relaxed font-sans max-h-28"
                 />
-                <div className="flex items-center justify-between pt-1 border-t border-zinc-200/60 dark:border-white/[0.06] text-[9.5px] text-zinc-500 dark:text-zinc-400">
+                <div className="flex items-center justify-between pt-1 border-t border-slate-200/70 dark:border-white/[0.06] text-[9.5px] text-slate-500 dark:text-slate-400">
                   <span className="flex items-center gap-1.5 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>Mode: <strong className="text-zinc-800 dark:text-zinc-200">{currentModeObj.label}</strong></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>Mode: <strong className="text-slate-800 dark:text-slate-200">{currentModeObj.label}</strong></span>
                   </span>
                   <div className="flex items-center gap-2 font-mono text-[9px] opacity-80">
                     <span>{input.length} chars (~{Math.round(input.length / 4)} tokens)</span>
@@ -1721,7 +1705,7 @@ export default function ChatbotSpaceView({
               <button
                 onClick={() => handleSendMessage()}
                 disabled={!input.trim() || loading}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white shadow-md flex-shrink-0 transition-all active:scale-95"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white shadow-md flex-shrink-0 transition-all active:scale-95"
               >
                 <Send size={15} />
               </button>

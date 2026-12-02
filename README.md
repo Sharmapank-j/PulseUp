@@ -1,7 +1,9 @@
 # PulseUp — AI-Powered Career Operating System for Indian Healthcare Professionals
 > *Built in Bharat, Engineered for Clinical Excellence*
 
-PulseUp is an AI-powered Career Operating System designed specifically for Indian medical professionals (students, interns, residents, and practitioners) to streamline clinical milestones, research collaboration, and regulatory compliance under the National Medical Commission (NMC). It centralizes career scoring, competency tracking (CBME/AETCOM), residency/fellowship opportunities, and peer networking within a unified clinical dark interface.
+PulseUp is an AI-powered Career Operating System designed specifically for Indian medical professionals (students, interns, residents, and practitioners) to streamline clinical milestones, research collaboration, and regulatory compliance under the National Medical Commission (NMC). It centralizes career scoring, competency tracking (CBME/AETCOM), residency/fellowship opportunities, multi-backend clinical AI (`medimind.ai`), and verified scope reporting within an integrated precision clinical telemetry interface.
+
+> 📋 **Platform Scopes & Architecture Dossier:** See [`SCOPES_REPORT.md`](./SCOPES_REPORT.md) for the complete breakdown of all 10 production workstations, redesigned ICU Night / White-Coat UI tokens, 3-tier zero-proxy AI architecture (Gemini 3.8 Flash + AgentX Android Edge + Local Knowledge Base), 68-record Bharat database coverage, and 96 automated QA checks.
 
 ---
 
@@ -122,12 +124,13 @@ PulseUp implements an ergonomic clinical dark design system engineered for high 
 
 ```
 PulseUp/
-├── webapp/                       # Modern React + Vite Data Web Application
+├── SCOPES_REPORT.md              # Comprehensive platform scopes, AI gateway & QA audit report
+├── webapp/                       # Modern React + Vite Data Web Application (10 Workstations)
 │   ├── package.json              # React 18, Vite, Tailwind CSS, Lucide, Apache ECharts
 │   ├── vite.config.js            # Bundler configuration
-│   ├── tailwind.config.js        # Clinical design system & dark/light theme tokens
+│   ├── tailwind.config.js        # Clinical telemetry design system & dark/light tokens
 │   ├── index.html                # Webapp root template
-│   └── src/                      # Modular React workstation components & charts
+│   └── src/                      # Modular React workstations, ScopesReportView, medimind.ai & charts
 ├── prototype/
 │   └── index.html                # High-fidelity, self-contained 8-screen browser prototype
 ├── research/
@@ -135,6 +138,8 @@ PulseUp/
 │   └── seed_data.json            # Validated machine-readable JSON dataset (68 records across 5 categories)
 ├── tests/
 │   ├── test_runner.js            # Automated E2E verification test harness (46 assertions, zero dependencies)
+│   ├── adversarial_fuzz_harness.js # Schema, URL, parity & security fuzzing harness (43 assertions)
+│   ├── test_ai_harness.js        # AI routing, Gemini 3.8 Flash & AgentX preset harness (7 assertions)
 │   ├── test_report.json          # Machine-readable test execution report
 │   └── TEST_RESULTS.md           # Markdown test run summary and suite breakdown
 ├── TEST_INFRA.md                 # E2E test suite architecture & verification methodology

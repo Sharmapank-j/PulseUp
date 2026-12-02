@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-11-10T21:09:39.746Z",
+  "timestamp": "2026-12-02T10:14:14.679Z",
   "targetDirectory": "C:\\Users\\pr218\\OneDrive\\Documents\\projects Antigravity\\PulseUp",
   "stats": {
     "total": 46,
     "passed": 46,
     "failed": 0,
     "skipped": 0,
-    "durationMs": 39
+    "durationMs": 23
   },
   "suites": [
     {
@@ -18,37 +18,37 @@
           "id": "T1-DOC-001",
           "name": "Core directory layout matches specification",
           "status": "PASS",
-          "durationMs": 3
+          "durationMs": 1
         },
         {
           "id": "T1-DOC-002",
           "name": "README.md exists and meets minimum documentation payload threshold",
           "status": "PASS",
-          "durationMs": 2
+          "durationMs": 1
         },
         {
           "id": "T1-DOC-003",
           "name": "README.md contains 2-sentence PulseUp career OS overview",
           "status": "PASS",
-          "durationMs": 2
+          "durationMs": 0
         },
         {
           "id": "T1-DOC-004",
           "name": "README.md contains explicit browser launch instructions for prototype/index.html",
           "status": "PASS",
-          "durationMs": 2
+          "durationMs": 0
         },
         {
           "id": "T1-DOC-005",
           "name": "README.md contains explanation of research database deliverables",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T1-DOC-006",
           "name": "README.md documents clinical design system tokens and screen shortcuts",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         }
       ]
     },
@@ -61,7 +61,7 @@
           "id": "T1-PROTO-001",
           "name": "Prototype HTML file exists and exceeds 15KB payload threshold",
           "status": "PASS",
-          "durationMs": 3
+          "durationMs": 2
         },
         {
           "id": "T1-PROTO-002",
@@ -79,19 +79,19 @@
           "id": "T1-PROTO-004",
           "name": "CSS font-family rules declare and apply all 3 typography families",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T1-PROTO-005",
           "name": "Clinical dark design system hex color tokens implemented accurately",
           "status": "PASS",
-          "durationMs": 6
+          "durationMs": 4
         },
         {
           "id": "T1-PROTO-006",
           "name": "Layout dimensions conform to specification (220px sidebar, 52px topbar, 12px card radius)",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T1-PROTO-007",
@@ -115,13 +115,13 @@
           "id": "T1-PROTO-010",
           "name": "Screen 4: AETCOM Bioethics Hub elements present",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T1-PROTO-011",
           "name": "Screen 5: Async Mentorship Triage elements present",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T1-PROTO-012",
@@ -139,7 +139,7 @@
           "id": "T1-PROTO-014",
           "name": "Screen 8: Verified Medical Passport elements present",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T1-PROTO-015",
@@ -151,19 +151,19 @@
           "id": "T1-PROTO-016",
           "name": "Toast notification engine exists in DOM and CSS",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T1-PROTO-017",
           "name": "Inline JavaScript parses and compiles cleanly without syntax errors",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T1-PROTO-018",
           "name": "Static safety audit: script avoids unsafe eval() and document.write()",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         }
       ]
     },
@@ -176,7 +176,7 @@
           "id": "T1-DATA-001",
           "name": "medical_events_database.md exists and covers Categories A through E",
           "status": "PASS",
-          "durationMs": 4
+          "durationMs": 2
         },
         {
           "id": "T1-DATA-002",
@@ -218,7 +218,7 @@
           "id": "T1-DATA-008",
           "name": "At least 5 verified official website URLs exist per category (>=25 total)",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T1-DATA-009",
@@ -267,13 +267,13 @@
           "id": "T2-EDGE-005",
           "name": "Font fallbacks defined in CSS prevent blank screens if external CDN is blocked",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T3-COMB-001",
           "name": "Sidebar navigation and Command Bar targets align 1:1 with screen containers",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T3-COMB-002",
@@ -298,7 +298,7 @@
           "id": "T4-E2E-001",
           "name": "Persona 1 Journey (Dr. Aarav Sharma - 3rd Year MBBS Student @ MAMC Delhi)",
           "status": "PASS",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "id": "T4-E2E-002",
@@ -310,7 +310,7 @@
           "id": "T4-E2E-003",
           "name": "Persona 3 Journey (Dr. Rohan Verma - Junior Resident MD Medicine)",
           "status": "PASS",
-          "durationMs": 0
+          "durationMs": 1
         },
         {
           "id": "T4-E2E-004",

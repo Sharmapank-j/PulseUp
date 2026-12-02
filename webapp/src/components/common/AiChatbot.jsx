@@ -511,60 +511,59 @@ export default function AiChatbot({
 
   return (
     <>
-      {/* ── Glassmorphic Floating Toggle Button ── */}
+      {/* ── Precision Clinical AI Toggle Button ── */}
       <button
         onClick={() => setIsOpen(o => !o)}
         aria-label="Open medimind.ai chat"
-        className={`fixed bottom-5 right-5 z-50 w-14 h-14 rounded-2xl backdrop-blur-2xl transition-all duration-300 focus:outline-none shadow-[0_8px_32px_rgba(37,99,235,0.4)] ${
+        className={`fixed bottom-5 right-5 z-50 w-14 h-14 rounded-2xl backdrop-blur-2xl transition-all duration-300 focus:outline-none shadow-lg ${
           isOpen ? 'hidden sm:flex' : 'flex'
         } items-center justify-center ${
           isOpen
-            ? 'bg-zinc-900/90 border border-white/20 rotate-0'
-            : 'bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 hover:scale-105 border border-white/30 shadow-[0_0_24px_rgba(59,130,246,0.5)]'
+            ? 'bg-slate-900/95 border border-white/15 rotate-0'
+            : 'bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 hover:scale-105 border border-emerald-400/35 shadow-emerald-500/25'
         }`}
       >
         {isOpen ? (
-          <ChevronDown size={22} className="text-zinc-200" />
+          <ChevronDown size={22} className="text-slate-200" />
         ) : (
           <div className="relative flex items-center justify-center">
-            <Sparkles size={22} className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] animate-pulse" />
-            <span className={`absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full border-2 border-zinc-900 shadow-sm ${
-              provider !== 'none' ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse' : 'bg-amber-400'
+            <Sparkles size={21} className="text-white" />
+            <span className={`absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full border-2 border-slate-900 shadow-sm ${
+              provider !== 'none' ? 'bg-emerald-400' : 'bg-amber-400'
             }`} />
           </div>
         )}
       </button>
 
-      {/* ── Glassmorphic Chat Panel (True Screen-Adaptive Auto-Fit for Mobile & Desktop) ── */}
+      {/* ── Clinical AI Chat Panel ── */}
       <div
         style={isMobile ? {
           top: `${viewportTop}px`,
           height: `${viewportHeight}px`,
           maxHeight: `${viewportHeight}px`,
         } : undefined}
-        className={`fixed inset-x-0 sm:inset-x-auto sm:top-auto sm:bottom-24 sm:right-6 sm:w-[430px] md:sm:w-[460px] sm:h-[620px] sm:max-h-[calc(100dvh-120px)] z-50 flex flex-col rounded-none sm:rounded-3xl overflow-hidden backdrop-blur-2xl bg-white/95 dark:bg-[#0E1526]/95 border-0 sm:border border-zinc-200/90 dark:border-white/20 shadow-none sm:shadow-[0_16px_48px_rgba(0,0,0,0.15)] dark:sm:shadow-[0_16px_48px_rgba(0,0,0,0.5)] text-zinc-900 dark:text-zinc-100 transition-[opacity,transform] duration-200 ease-out ${
+        className={`fixed inset-x-0 sm:inset-x-auto sm:top-auto sm:bottom-24 sm:right-6 sm:w-[430px] md:w-[460px] sm:h-[620px] sm:max-h-[calc(100dvh-120px)] z-50 flex flex-col rounded-none sm:rounded-3xl overflow-hidden backdrop-blur-2xl bg-white/95 dark:bg-[#090E1A]/95 border-0 sm:border border-slate-200/95 dark:border-white/[0.12] shadow-2xl text-slate-900 dark:text-slate-100 transition-[opacity,transform] duration-200 ease-out ${
           isOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {/* Subtle ambient lighting */}
-        <div className="absolute -top-20 -left-20 w-48 h-48 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-20 -left-20 w-48 h-48 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-2xl pointer-events-none" />
 
         {/* Header - Sticky and Permanent */}
-        <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 sm:px-4 py-3 border-b border-zinc-200 dark:border-white/10 backdrop-blur-2xl bg-zinc-50/95 dark:bg-[#0E1526]/95 flex-shrink-0 shadow-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-600 p-[1px] shadow-md shadow-blue-500/30 flex items-center justify-center flex-shrink-0">
-              <Sparkles size={16} className="text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.8)]" />
+        <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 sm:px-4 py-3 border-b border-slate-200 dark:border-white/[0.08] backdrop-blur-2xl bg-slate-50/95 dark:bg-[#0E1526]/95 flex-shrink-0 shadow-sm">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 shadow-sm flex items-center justify-center flex-shrink-0">
+              <Sparkles size={15} className="text-white" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h3 className="font-display font-black text-sm text-zinc-900 dark:text-white flex items-center gap-1 tracking-tight">
+                <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1 tracking-tight">
                   medimind.ai
                 </h3>
                 {activeSessionId && (
                   <button
                     onClick={() => setShowSessionPicker(p => !p)}
-                    className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-zinc-200/70 hover:bg-zinc-300 dark:bg-white/10 dark:hover:bg-white/15 text-[9px] font-medium text-zinc-700 dark:text-zinc-300 max-w-[110px] truncate"
+                    className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/70 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/15 text-[9.5px] font-medium text-slate-700 dark:text-slate-300 max-w-[110px] truncate"
                     title="Switch Conversation Thread"
                   >
                     <span className="truncate">{(chatSessions || []).find(s => s.id === activeSessionId)?.title || 'Thread'}</span>
@@ -577,19 +576,17 @@ export default function AiChatbot({
           </div>
 
           <div className="flex items-center gap-1 flex-shrink-0">
-            {/* Quick New Chat Button */}
             <button
               onClick={() => {
                 onCreateSession?.('general');
                 setShowSessionPicker(false);
               }}
               title="New Consultation Thread"
-              className="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 transition-colors flex items-center gap-0.5 text-xs font-semibold"
+              className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors flex items-center gap-0.5 text-xs font-semibold"
             >
               <Plus size={14} />
             </button>
 
-            {/* Open in Fullscreen Space Button */}
             {onOpenSpace && (
               <button
                 onClick={() => {
@@ -597,7 +594,7 @@ export default function AiChatbot({
                   setIsOpen(false);
                 }}
                 title="Open in Fullscreen Space"
-                className="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-500/10 transition-colors flex items-center gap-0.5 text-xs font-semibold"
+                className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors flex items-center gap-1 text-xs font-semibold"
               >
                 <Maximize2 size={13} />
                 <span className="text-[10px] font-mono font-bold hidden sm:inline">Full</span>
@@ -613,7 +610,7 @@ export default function AiChatbot({
                 setCustomModD(customModel);
               }}
               title="Provider Settings"
-              className={`p-1.5 rounded-lg transition-colors ${showCfg ? 'bg-zinc-200 dark:bg-white/15 text-zinc-900 dark:text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white'}`}
+              className={`p-1.5 rounded-lg transition-colors ${showCfg ? 'bg-slate-200 dark:bg-white/15 text-slate-900 dark:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white'}`}
             >
               <Settings size={14} />
             </button>
@@ -621,14 +618,14 @@ export default function AiChatbot({
             <button
               onClick={clearChat}
               title="Clear chat"
-              className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
             >
               <Trash2 size={14} />
             </button>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
             >
               <X size={15} />
             </button>
@@ -815,7 +812,7 @@ export default function AiChatbot({
                           onClick={() => handleSelectCloudPreset(cp.id)}
                           className={`p-1 rounded-lg border text-left transition-all ${
                             isSel
-                              ? `${cp.bg} ${cp.border} font-bold text-zinc-900 dark:text-white shadow-xs`
+                              ? `${cp.bg} ${cp.border} font-bold text-zinc-900 dark:text-white shadow-sm`
                               : 'bg-white dark:bg-white/5 border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/10'
                           }`}
                         >
@@ -848,7 +845,7 @@ export default function AiChatbot({
                         onClick={() => setCustomUrlD('http://localhost:8080/v1')}
                         className={`px-2 py-1 rounded-lg text-[9.5px] font-mono font-semibold transition-all border ${
                           customUrlD.includes('localhost') || customUrlD.includes('127.0.0.1')
-                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                             : 'bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10'
                         }`}
                       >
@@ -859,7 +856,7 @@ export default function AiChatbot({
                         onClick={() => setCustomUrlD('http://10.212.66.224:8080/v1')}
                         className={`px-2 py-1 rounded-lg text-[9.5px] font-mono font-semibold transition-all border ${
                           customUrlD.includes('10.212.66.224')
-                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                             : 'bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10'
                         }`}
                       >
@@ -910,7 +907,7 @@ export default function AiChatbot({
                           onClick={() => setCustomModD(m.id)}
                           className={`text-[9px] px-2 py-0.5 rounded-lg border font-mono transition-all ${
                             customModD === m.id
-                              ? 'bg-purple-600 text-white border-purple-500 shadow-xs font-semibold'
+                              ? 'bg-purple-600 text-white border-purple-500 shadow-sm font-semibold'
                               : 'bg-zinc-100 dark:bg-white/5 border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10'
                           }`}
                         >
@@ -1058,16 +1055,16 @@ export default function AiChatbot({
           {messages.map(msg => (
             <div key={msg.id} className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {msg.role === 'assistant' && (
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
-                  <Sparkles size={12} className="text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.7)]" />
+                <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                  <Sparkles size={12} className="text-white" />
                 </div>
               )}
               <div className={`group relative max-w-[84%] rounded-2xl px-3.5 py-2.5 backdrop-blur-md border ${
                 msg.role === 'user'
-                  ? 'bg-blue-600 text-white rounded-br-sm border-blue-400/40 shadow-md shadow-blue-600/20'
+                  ? 'bg-emerald-600 text-white rounded-br-sm border-emerald-400/35 shadow-sm'
                   : msg.isError
-                  ? 'bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-200 rounded-bl-sm'
-                  : 'bg-zinc-100 dark:bg-[#141C2E]/90 border border-zinc-200/90 dark:border-white/[0.09] text-zinc-900 dark:text-zinc-100 rounded-bl-sm shadow-sm'
+                  ? 'bg-rose-500/12 border-rose-500/30 text-rose-700 dark:text-rose-200 rounded-bl-sm'
+                  : 'bg-slate-100 dark:bg-[#11192B]/95 border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 rounded-bl-sm shadow-sm'
               }`}>
                 {msg.role === 'user' ? (
                   <p className="text-xs leading-relaxed">{msg.text}</p>
@@ -1079,24 +1076,21 @@ export default function AiChatbot({
                       </div>
                     )}
                     {renderMarkdown(msg.text)}
-                    {msg.isStreaming && (
-                      <span className="inline-block w-1.5 h-3.5 bg-blue-500 animate-pulse ml-0.5 align-middle rounded-xs" />
-                    )}
                   </div>
                 )}
                 {msg.role === 'assistant' && (
-                  <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-white/90 dark:bg-zinc-800/90 border border-zinc-200 dark:border-white/20 rounded-lg p-0.5 shadow-sm">
+                  <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-white/15 rounded-lg p-0.5 shadow-sm">
                     <button
                       onClick={handleRegenerate}
                       disabled={loading}
-                      className="p-1 rounded text-zinc-500 hover:text-blue-500 transition-colors"
+                      className="p-1 rounded text-slate-500 hover:text-emerald-500 transition-colors"
                       title="Regenerate deliberation"
                     >
                       <RotateCcw size={10} />
                     </button>
                     <button
                       onClick={() => copyMsg(msg.text, msg.id)}
-                      className="p-1 rounded text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors"
+                      className="p-1 rounded text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
                       title="Copy text"
                     >
                       {copiedId === msg.id ? <CheckCheck size={11} className="text-emerald-500" /> : <Copy size={11} />}
@@ -1105,7 +1099,7 @@ export default function AiChatbot({
                 )}
               </div>
               {msg.role === 'user' && (
-                <div className="w-6 h-6 rounded-lg bg-blue-100 dark:bg-white/15 border border-blue-200 dark:border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-blue-700 dark:text-zinc-300">
+                <div className="w-6 h-6 rounded-lg bg-emerald-500/12 dark:bg-white/10 border border-emerald-500/20 dark:border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-emerald-700 dark:text-slate-300">
                   <User size={12} />
                 </div>
               )}
@@ -1115,13 +1109,13 @@ export default function AiChatbot({
           {/* Loading */}
           {loading && (
             <div className="flex gap-2.5 justify-start">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <Sparkles size={12} className="text-white animate-pulse" />
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <Sparkles size={12} className="text-white" />
               </div>
-              <div className="bg-zinc-100 dark:bg-white/10 border border-zinc-200 dark:border-white/15 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-2 backdrop-blur-md">
-                <Loader2 size={12} className="text-blue-500 animate-spin" />
-                <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
-                  {provider === 'gemini' ? 'Deliberating with Gemini 3.8 Flash…' : provider === 'custom' ? `Calling ${customModel}…` : 'Consulting clinical knowledge base…'}
+              <div className="bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/12 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-2 backdrop-blur-md">
+                <Loader2 size={12} className="text-emerald-500 animate-spin" />
+                <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  {provider === 'gemini' ? `Deliberating with ${geminiModel}…` : provider === 'custom' ? `Calling ${customModel}…` : 'Consulting clinical knowledge base…'}
                 </span>
               </div>
             </div>
@@ -1134,7 +1128,7 @@ export default function AiChatbot({
                 <button
                   key={i}
                   onClick={() => sendMessage(s)}
-                  className="w-full text-left text-[11px] text-zinc-700 dark:text-zinc-300 backdrop-blur-sm bg-zinc-100/80 hover:bg-zinc-200/90 dark:bg-white/5 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 hover:border-blue-400 rounded-xl px-3 py-2 transition-all shadow-xs"
+                  className="w-full text-left text-[11px] text-slate-700 dark:text-slate-300 bg-slate-100/80 hover:bg-slate-200/90 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/10 hover:border-emerald-500/45 rounded-xl px-3 py-2 transition-all shadow-sm"
                 >
                   {s}
                 </button>
@@ -1145,8 +1139,8 @@ export default function AiChatbot({
           <div ref={bottomRef} />
         </div>
 
-        {/* ── Glassmorphic Input Bar (Sticky and Persistent) ── */}
-        <div className="sticky bottom-0 z-30 px-3.5 py-3 border-t border-zinc-200 dark:border-white/10 backdrop-blur-2xl bg-zinc-50/95 dark:bg-[#0E1526]/95 flex-shrink-0 shadow-md">
+        {/* ── Input Bar (Sticky and Persistent) ── */}
+        <div className="sticky bottom-0 z-30 px-3.5 py-3 border-t border-slate-200 dark:border-white/[0.08] backdrop-blur-2xl bg-slate-50/95 dark:bg-[#0E1526]/95 flex-shrink-0 shadow-md">
           <div className="flex gap-2 items-end">
             <textarea
               ref={inputRef}
@@ -1155,26 +1149,26 @@ export default function AiChatbot({
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Ask medimind.ai about NEET PG, grants, ethics…"
-              className="flex-1 bg-white dark:bg-white/10 border border-zinc-300 dark:border-white/15 text-[16px] sm:text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none leading-relaxed backdrop-blur-md"
+              className="flex-1 bg-white dark:bg-white/[0.07] border border-slate-300 dark:border-white/15 text-[16px] sm:text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-emerald-500 resize-none leading-relaxed"
               style={{ maxHeight: '90px' }}
             />
             <button
               onClick={() => sendMessage()}
               disabled={!input.trim() || loading}
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-500/30 transition-all hover:scale-105"
+              className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 shadow-sm transition-all"
             >
               <Send size={15} className="text-white" />
             </button>
           </div>
-          <div className="flex items-center justify-between text-[9px] text-zinc-500 dark:text-zinc-400 mt-1.5 px-1 font-mono">
+          <div className="flex items-center justify-between text-[9px] text-slate-500 dark:text-slate-400 mt-1.5 px-1 font-mono">
             <span>
               {input.length > 0
                 ? `${input.length} chars (~${Math.round(input.length / 4)} tokens)`
                 : provider === 'gemini'
-                ? 'Gemini 2.0 Flash'
+                ? geminiModel.replace('gemini-', 'Gemini ')
                 : provider === 'custom'
-                ? `Custom: ${customModel}`
-                : 'Prototype Engine'}
+                ? `Endpoint: ${customModel}`
+                : 'Local Knowledge Base'}
             </span>
             {onOpenSpace && (
               <button
@@ -1182,7 +1176,7 @@ export default function AiChatbot({
                   onOpenSpace();
                   setIsOpen(false);
                 }}
-                className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5 font-medium"
+                className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-0.5 font-medium"
               >
                 Expand to Fullscreen <Maximize2 size={9} />
               </button>

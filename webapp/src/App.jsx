@@ -20,6 +20,7 @@ import MentorshipView from './components/workstations/MentorshipView';
 import CampusView from './components/workstations/CampusView';
 import PassportView from './components/workstations/PassportView';
 import ChatbotSpaceView from './components/workstations/ChatbotSpaceView';
+import ScopesReportView from './components/workstations/ScopesReportView';
 
 export default function App() {
   const [activeScreen, setActiveScreen] = useState('dashboard');
@@ -220,13 +221,14 @@ export default function App() {
     campus: 'Campus Pulse & National Med-Q Arena',
     opportunities: 'Bharat Opportunities Engine (Central Catalog)',
     identity: 'Verified Medical Passport (Credential Ledger)',
+    scopes: 'Clinical Practice & System Scopes Report',
   };
 
   return (
-    <div className="flex h-screen h-[100dvh] max-h-[100dvh] w-screen overflow-hidden bg-zinc-50 dark:bg-[#070B14] text-zinc-900 dark:text-[#F1F5F9] font-sans antialiased overscroll-none clinical-grid relative">
-      {/* Ambient Clinical Aura Lights */}
-      <div className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl opacity-60 z-0" />
-      <div className="pointer-events-none absolute top-1/3 -right-40 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl opacity-60 z-0" />
+    <div className="flex h-screen h-[100dvh] max-h-[100dvh] w-screen overflow-hidden bg-[#F6F8FB] dark:bg-[#060A13] text-slate-900 dark:text-slate-100 font-sans antialiased overscroll-none clinical-grid relative">
+      {/* Subtle Clinical Perimeter Wash */}
+      <div className="pointer-events-none absolute -top-48 -left-48 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/[0.08] rounded-full blur-3xl opacity-60 z-0" />
+      <div className="pointer-events-none absolute bottom-0 -right-40 w-96 h-96 bg-sky-500/10 dark:bg-cyan-500/[0.07] rounded-full blur-3xl opacity-60 z-0" />
 
       {/* Sidebar Navigation (Desktop Persistent for Ecosystem + Mobile Drawer for All) */}
       {activeScreen !== 'chatbot' ? (
@@ -275,7 +277,7 @@ export default function App() {
       )}
 
       {/* Main Viewport */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full max-h-full overflow-hidden relative z-1">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full max-h-full overflow-hidden relative z-10">
         {/* Sticky Frosted Topbar (Hidden in dedicated fullscreen chatbot workspace to maximize screen space) */}
         {activeScreen !== 'chatbot' && (
           <Topbar
@@ -283,6 +285,8 @@ export default function App() {
             onOpenSearch={() => setIsSearchOpen(true)}
             isDarkMode={isDarkMode}
             dutyStatus={dutyStatus}
+            onToggleDutyStatus={handleToggleDutyStatus}
+            onOpenScopes={() => handleSelectScreen('scopes')}
             onToggleDarkMode={() => {
               setIsDarkMode(!isDarkMode);
               addToast({
@@ -374,6 +378,15 @@ export default function App() {
                 credits={credits}
                 userProfile={userProfile}
                 onUpdateProfile={setUserProfile}
+                onNavigate={handleSelectScreen}
+              />
+            )}
+            {activeScreen === 'scopes' && (
+              <ScopesReportView
+                onToast={addToast}
+                onNavigate={handleSelectScreen}
+                userProfile={userProfile}
+                credits={credits}
               />
             )}
           </ErrorBoundary>
